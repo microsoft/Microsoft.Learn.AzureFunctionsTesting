@@ -2,6 +2,14 @@
 
 This library provides a helpful framework that allows you to test your Azure Functions Http Triggers in a manner similar to how ASP.NET Core integration testing works.
 
+## Upgrading to 3.0
+
+Version 3.0.0 of the framework and all extension packages requires .NET 10. .NET 8 is no longer supported. Retarget projects that reference these packages to `net10.0`, upgrade the framework and its extensions together, and install a .NET 10 SDK and runtime on development machines and build agents. Consumers remaining on .NET 8 must stay on a compatible earlier package release.
+
+The sample function app uses Azure Functions v4 with Worker 2.52.0 and Worker SDK 2.0.7 for .NET 10. Use compatible Azure Functions Core Tools, and update configured function app paths when retargeting the app.
+
+This upgrade does not add Linux support. The SQL extension still requires Windows LocalDB, debugger attachment requires Windows and Visual Studio, and host discovery on Linux still requires an explicit `FunctionsHostExePath`.
+
 ## Usage
 
 1. Add a reference to the `Microsoft.Learn.AzureFunctionsTesting` NuGet package to your integration test project.
@@ -30,7 +38,7 @@ This library provides a helpful framework that allows you to test your Azure Fun
 				{
 					// This should be the relative path from where the test .dll is built to your function app .dll
 					// Make sure the app folder name is correct, as well as the version
-					builder.SetFunctionAppPath("..\\..\\..\\..\\..\\Your.App\\bin\\Debug\\net8.0");
+					builder.SetFunctionAppPath("..\\..\\..\\..\\..\\Your.App\\bin\\Debug\\net10.0");
 				}
 			}
 		}
@@ -88,12 +96,12 @@ See below for a complete example:
             public void Configure(FunctionTestConfigurationBuilder builder)
             {
                 var buildConfig = "Debug";
-    #if RELEASE
+    #if !DEBUG
                 buildConfig = "Release";
     #endif
 
                 // This is required - set it to the relative path to your function app's compiled .dll folder
-                builder.SetFunctionAppPath($"..\\..\\..\\..\\MyFunctionApp\\bin\\{buildConfig}\\net8.0");
+                builder.SetFunctionAppPath($"..\\..\\..\\..\\MyFunctionApp\\bin\\{buildConfig}\\net10.0");
 
                 // [Optional] You can set these values if necessary
                 //builder.SetStartupTimeout(180);
@@ -178,7 +186,7 @@ In an Azure DevOps pipeline, configure the function app path and explicitly sele
 
 	variables:
 	  buildConfiguration: 'Release'
-	  FunctionApplicationPath: '..\\..\\..\\..\\..\\Your.App\\bin\\Release\\net8.0'	# Note that this is using the Release build
+	  FunctionApplicationPath: '..\\..\\..\\..\\..\\Your.App\\bin\\Release\\net10.0'	# Note that this is using the Release build
 
 In order for the Functions host runtime to work in a DevOps pipeline, the Azure Functions Core Tools must be installed. Ensure that the following task is added before the task that runs the test:
 

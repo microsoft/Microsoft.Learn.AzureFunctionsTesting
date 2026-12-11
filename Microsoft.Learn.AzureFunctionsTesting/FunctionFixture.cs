@@ -52,7 +52,7 @@ namespace Microsoft.Learn.AzureFunctionsTesting
             var functionAppPath = settings.FunctionApplicationPath;
             if (string.IsNullOrWhiteSpace(functionAppPath))
             {
-                throw new Exception("FunctionApplicationPath not set. It should be set to a relative path similar to: ..\\..\\..\\..\\..\\Your.Function.App\\bin\\Debug\\net8.0");
+                throw new Exception("FunctionApplicationPath not set. It should be set to a relative path similar to: ..\\..\\..\\..\\..\\Your.Function.App\\bin\\Debug\\net10.0");
             }
 
             var fullPath = Path.Combine(Directory.GetCurrentDirectory(), functionAppPath);
