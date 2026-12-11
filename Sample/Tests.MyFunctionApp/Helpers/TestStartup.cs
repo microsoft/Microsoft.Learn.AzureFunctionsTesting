@@ -20,12 +20,12 @@ namespace Tests.MyFunctionApp.Helpers
         public void Configure(FunctionTestConfigurationBuilder builder)
         {
             var buildConfig = "Debug";
-#if RELEASE
+#if !DEBUG
             buildConfig = "Release";
 #endif
 
             // This is required - set it to the relative path to your function app's compiled .dll folder
-            builder.SetFunctionAppPath($"..\\..\\..\\..\\MyFunctionApp\\bin\\{buildConfig}\\net8.0");
+            builder.SetFunctionAppPath($"..\\..\\..\\..\\MyFunctionApp\\bin\\{buildConfig}\\net10.0");
 
             // [Optional] You can set these values if necessary
             //builder.SetStartupTimeout(180);
